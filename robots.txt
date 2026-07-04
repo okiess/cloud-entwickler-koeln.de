@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cloud-entwickler-koeln.de/sitemap.xml
