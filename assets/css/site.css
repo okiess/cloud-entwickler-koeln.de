@@ -354,7 +354,12 @@ html:not(.has-sky) .paper { margin-top: 8vh; }
 .paper ul { padding-left: 1.15em; }
 .paper li + li { margin-top: 0.3em; }
 .paper li::marker { color: var(--day); }
-.paper a:not(.back-btn) { color: #1747b8; text-underline-offset: 0.2em; }
+.paper a:not(.back-btn) {
+  color: #1747b8;
+  /* Explicit thickness: Firefox otherwise uses the oversized value stored in the font (0.32em). */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
 
 .back-btn {
   display: inline-block;
