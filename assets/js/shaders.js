@@ -231,7 +231,7 @@ uniform sampler3D uNoise;
 uniform sampler2D uFront, uBack, uTitle, uGlyphs, uReveal;
 uniform vec2 uSize;
 uniform vec4 uTitleRect;
-uniform float uDpr, uTime, uCell, uGlyphCount;
+uniform float uDpr, uTime, uCell, uGlyphCount, uCodeEnd;
 uniform float uFogIn, uFogOut, uNightLine, uFogEdge;
 out vec4 outColor;
 
@@ -286,6 +286,8 @@ void main() {
 
   vec2 cell = floor(px / uCell);
   float exposure = texelFetch(uReveal, ivec2(cell), 0).r;
+  // The code layer belongs to the opening section and scatters out just below it.
+  exposure *= smoothstep(uCodeEnd + 130.0, uCodeEnd, cell.y * uCell);
   float code = step(hash(cell + 0.5) * 0.8 + 0.12, exposure);
 
   vec2 center = (cell + 0.5) * uCell / uSize;

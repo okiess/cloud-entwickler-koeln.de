@@ -107,6 +107,7 @@ function setupSky() {
   const sky = new Sky({
     canvas,
     title: document.querySelector('h1'),
+    codeArea: document.querySelector('.hero'),
     paused: reducedMotion.matches,
     getScene: () => sceneAt({
       scrollY: window.scrollY, viewport: canvas.clientHeight, pageHeight, fog, hasNight,

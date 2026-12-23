@@ -207,15 +207,16 @@ export class Sky {
    * @param {object} options
    * @param {HTMLCanvasElement} options.canvas
    * @param {HTMLElement} options.title element whose text is placed inside the clouds
+   * @param {HTMLElement} options.codeArea section in which the pointer exposes the code layer
    * @param {() => object} options.getScene returns the parameters computed by timeline.js
    * @param {boolean} options.paused start without motion
    */
-  constructor({ canvas, title, getScene, paused }) {
+  constructor({ canvas, title, codeArea, getScene, paused }) {
     const gl = canvas.getContext('webgl2', {
       alpha: false, antialias: false, depth: false, powerPreference: 'high-performance',
     });
     if (!gl) throw new Error('WebGL2 is not available');
-    Object.assign(this, { canvas, gl, title, getScene, paused });
+    Object.assign(this, { canvas, gl, title, codeArea, getScene, paused });
 
     const canRenderFloat = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
     this.colorFormat = canRenderFloat
@@ -285,6 +286,7 @@ export class Sky {
     this.titleRect = rect;
     const titleBottom = (this.title.getBoundingClientRect().bottom + window.scrollY) / this.height;
     this.dayPitch = titleBottom - TITLE_LIFT;
+    this.codeEnd = this.codeArea.getBoundingClientRect().bottom + window.scrollY;
     this.invalidate();
   }
 
@@ -389,6 +391,7 @@ export class Sky {
       uTime: this.time,
       uCell: CELL,
       uGlyphCount: GLYPHS.length,
+      uCodeEnd: this.codeEnd - window.scrollY,
       uFogIn: scene.fogIn,
       uFogOut: scene.fogOut,
       uNightLine: scene.nightLine,
