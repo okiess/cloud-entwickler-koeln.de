@@ -351,6 +351,13 @@ html:not(.has-sky) .paper { margin-top: 8vh; }
 }
 .paper section > div { max-width: 62ch; overflow-wrap: anywhere; }
 .paper p + p, .paper p + ul, .paper ul + p { margin-top: 1em; }
+.paper h3 {
+  margin-bottom: 0.4em;
+  font-size: 1.1875rem;
+  font-weight: 680;
+  line-height: 1.3;
+}
+.paper * + h3 { margin-top: 1.7em; }
 .paper ul { padding-left: 1.15em; }
 .paper li + li { margin-top: 0.3em; }
 .paper li::marker { color: var(--day); }
